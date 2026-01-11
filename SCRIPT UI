@@ -1,0 +1,11 @@
+local tool = script.Parent
+
+tool.Activated:Connect(function()
+    local player = game.Players:GetPlayerFromCharacter(tool.Parent)
+    if not player then return end
+
+    local stats = player:FindFirstChild("leaderstats")
+    if stats then
+        stats.Strength.Value += 1
+    end
+end)
